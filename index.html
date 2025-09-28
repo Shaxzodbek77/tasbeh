@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasbeh Hisobi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        .counter {
+            font-size: 120px;
+            font-weight: bold;
+            color: #333;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .count-btn {
+            background: #4CAF50;
+            color: white;
+            flex: 2;
+        }
+        
+        .reset-btn {
+            background: #f44336;
+            color: white;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .count-btn:active {
+            background: #45a049;
+        }
+        
+        .reset-btn:active {
+            background: #da190b;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📿 Tasbeh Hisobi</h1>
+        <div class="counter" id="counter">0</div>
+        <div class="buttons">
+            <button class="count-btn" onclick="count()">Hisobla</button>
+            <button class="reset-btn" onclick="reset()">Nolga</button>
+        </div>
+    </div>
+
+    <script>
+        let countValue = 0;
+        const counterElement = document.getElementById('counter');
+        
+        function count() {
+            countValue++;
+            counterElement.textContent = countValue;
+            counterElement.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                counterElement.style.transform = 'scale(1)';
+            }, 100);
+        }
+        
+        function reset() {
+            countValue = 0;
+            counterElement.textContent = countValue;
+            counterElement.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                counterElement.style.transform = 'scale(1)';
+            }, 100);
+        }
+        
+        // Klaviaturada space bosganda ham ishlashi
+        document.addEventListener('keydown', function(event) {
+            if (event.code === 'Space') {
+                count();
+            }
+        });
+    </script>
+</body>
+</html>
